@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Semiconductor demand shift study — FTF Research</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:system-ui,-apple-system,'Inter',sans-serif;background:linear-gradient(135deg,#F0F4F8,#E8EEF5);min-height:100vh;padding:24px 16px 48px;color:#1A2B3C;}
+.wrap{max-width:720px;margin:0 auto;}
+.bar{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;}
+.bar img{height:38px;}
+.bar .tg{font-size:12px;color:#7A8A9B;font-weight:500;}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 32px rgba(14,42,77,.1);border:1px solid #E2E8F0;}
+.ch{background:linear-gradient(135deg,#0E2A4D,#163A66);padding:16px 28px;display:flex;justify-content:space-between;align-items:center;}
+.ch .st{color:#fff;font-size:13px;font-weight:600;opacity:.85;}
+.ch .pc{color:#fff;font-size:12px;font-weight:600;opacity:.7;}
+.pb{height:3px;background:rgba(255,255,255,.12);}
+.pf{height:100%;background:linear-gradient(90deg,#F2A93B,#E89520);transition:width .5s;}
+.cb{padding:28px 30px 24px;}
+.qt{font-size:18px;font-weight:700;color:#0E2A4D;line-height:1.55;margin-bottom:14px;}
+.qh{font-size:13px;color:#7A8A9B;margin-bottom:14px;line-height:1.5;}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1.5px solid #E2E8F0;border-radius:10px;margin-bottom:8px;font-size:14px;cursor:pointer;background:#FAFBFD;transition:all .18s;}
+.opt:hover{border-color:#1F5FA8;background:#F0F5FB;transform:translateX(2px);}
+.opt.sel{border-color:#0E2A4D;background:#EBF2FC;font-weight:600;color:#0E2A4D;}
+.opt input{width:17px;height:17px;accent-color:#0E2A4D;flex:none;margin:0;}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid #F0F2F5;}
+.nb{background:transparent;color:#5A6A7E;border:1.5px solid #CBD5E1;border-radius:9px;padding:11px 22px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;}
+.nb:hover{border-color:#0E2A4D;color:#0E2A4D;}
+.nb:disabled{opacity:.3;cursor:not-allowed;}
+.nx{background:linear-gradient(135deg,#0E2A4D,#1F5FA8);color:#fff;border:none;border-radius:9px;padding:12px 30px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(14,42,77,.2);transition:all .2s;}
+.nx:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(14,42,77,.3);}
+.err{background:#FFF1F1;color:#B91C1C;border:1px solid #FCA5A5;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13px;}
+.fi{border:1.5px solid #CBD5E1;border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;width:100%;max-width:400px;transition:border-color .2s;}
+.fi:focus{border-color:#1F5FA8;outline:none;box-shadow:0 0 0 3px rgba(31,95,168,.1);}
+.fu{margin:0 0 10px;padding:12px 14px;border-left:4px solid #F2A93B;background:#FFFBF0;border-radius:0 8px 8px 0;}
+.fu .fl{font-size:13px;font-weight:600;color:#0E2A4D;margin-bottom:6px;}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.tbl th{border:1px solid #E2E8F0;padding:8px 10px;background:#F0F4F8;font-size:11.5px;font-weight:700;color:#5A6A7E;}
+.tbl th:first-child{text-align:left;}
+.tbl td{border:1px solid #E2E8F0;padding:8px 10px;text-align:center;vertical-align:middle;}
+.tbl td:first-child{text-align:left;font-weight:600;color:#0E2A4D;}
+.tbl tr:nth-child(even) td{background:#F8FAFC;}
+.end{text-align:center;padding:52px 30px;}
+.ei{font-size:52px;margin-bottom:16px;}
+.et{font-size:24px;font-weight:800;color:#0E2A4D;margin-bottom:10px;}
+.em{font-size:14px;color:#5A6A7E;line-height:1.7;margin-bottom:28px;}
+.bdl{background:#F2A93B;color:#0E2A4D;border:none;border-radius:9px;padding:12px 28px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}
+.sec{background:linear-gradient(135deg,#0E2A4D,#163A66);color:#fff;border-radius:10px;padding:16px 20px;margin-bottom:4px;}
+footer{text-align:center;margin-top:22px;font-size:11.5px;color:#A0ADB8;}
+footer a{color:#6A7A8B;text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <img src="https://findthefactsresearch.com/assets/images/logo/logo.png" alt="FTF Research" onerror="this.style.display='none'">
+    <span class="tg">Powered by FTF Research</span>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="st" id="sl">Loading…</div><div class="pc" id="pc">0%</div></div>
+    <div class="pb"><div class="pf" id="pr" style="width:0%"></div></div>
+    <div class="cb" id="qb"></div>
+  </div>
+  <footer><a href="https://www.findthefactsresearch.com/" target="_blank">FTF Research &amp; Analytics Pvt Ltd</a> · Gurugram, India</footer>
+</div>
+<script>
+const SV={
+  "title": "Semiconductor demand shift study",
+  "pages": [
+    {
+      "id": "P1001",
+      "name": "Introduction",
+      "questions": [
+        {
+          "id": "Q1002",
+          "varName": "C2",
+          "type": "survey_intro",
+          "text": "Survey Introduction",
+          "helpText": "",
+          "definition": "",
+          "mandatory": false,
+          "randomizeOptions": false,
+          "randomizeRows": false,
+          "randomizeWithinGroups": false,
+          "minSelect": null,
+          "maxSelect": null,
+          "validation": {
+            "min": null,
+            "max": null,
+            "minWords": null,
+            "maxWords": null,
+            "minLength": null,
+            "maxLength": null,
+            "regex": "",
+            "errorMsg": "",
+            "targetSum": 100
+          },
+          "routeRules": [],
+          "logic": {
+            "operator": "AND",
+            "conditions": [],
+            "skipTo": ""
+          },
+          "looping": {
+            "enabled": false,
+            "sourceType": "list",
+            "sourceQ": "",
+            "maxLoops": 10
+          },
+          "carryForward": {
+            "enabled": false,
+            "sourceQ": "",
+            "target": "options",
+            "filterNotCode": ""
+          },
+          "showCurrency": false,
+          "options": [],
+          "optionVariants": [],
+          "scalePoints": [],
+          "rows": [],
+          "classification": {
+            "sourceQ": "",
+            "rules": [],
+            "defaultCode": "OTHER",
+            "defaultLabel": "Unclassified"
+          },
+          "introTitle": "Welcome",
+          "introBody": "Coleman Parkes Research are conducting this survey on semiconductors and invite you to take part. Please answer all questions as directed – there are no right or wrong answers.  Please be assured that your responses will be treated in the strictest confidence in accordance with the rules laid down by the Market Research Society, and all responses are anonymous. ",
+          "introPrivacyText": "Coleman Parkes Research adhere to the MRS Code of Conduct and are GDPR compliant, so you can be assured that all your data is held securely for one year and only held with your consent. ",
+          "introPrivacyUrl": "https://www.colemanparkes.com/privacy ",
+          "consentYesLabel": "Yes – I agree to participate",
+          "consentNoLabel": "No",
+          "consentNoRoute": {
+            "action": "screenout"
+          },
+          "sectionNumber": "",
+          "sectionName": "",
+          "sectionDesc": "",
+          "numDropMin": 1,
+          "numDropMax": 50,
+          "numDropOverflow": "51+",
+          "numDropDK": true,
+          "numDropExtraOptions": [],
+          "numericDK": false,
+          "numericDKCode": "dk",
+          "numericDKLabel": "Don't know",
+          "matNumericDK": false,
+          "pctMin": 0,
+          "pctMax": 100,
+          "pctStep": 1,
+          "pctDK": true,
+          "pctExtraOptions": [],
+          "pctShowMin": null,
+          "pctShowMax": null,
+          "pctUnderflowLabel": "",
+          "pctUnderflowCode": "underflow",
+          "pctUnderflowSpecify": false,
+          "pctOverflowLabel": "",
+          "pctOverflowCode": "overflow",
+          "pctOverflowSpecify": false,
+          "displayCols": 1,
+          "yearMin": 1924,
+          "yearMax": 2026,
+          "yearDK": true,
+          "multiColSubQs": [
+            {
+              "id": "sc1003",
+              "label": "Column 1",
+              "multiCode": false
+            }
+          ],
+          "matDropOptions": [
+            {
+              "code": "1",
+              "label": "Increase"
+            },
+            {
+              "code": "2",
+              "label": "No change"
+            },
+            {
+              "code": "3",
+              "label": "Decrease"
+            }
+          ],
+          "matDropFreeOnCodes": [],
+          "matDropFreeType": "number",
+          "matDropFreePctMin": 0,
+          "matDropFreePctMax": 100,
+          "matDropFreePctStep": 1,
+          "matDropFreePctDK": false,
+          "matDropFreePctExtraOptions": [],
+          "matDropFreePctShowMin": null,
+          "matDropFreePctShowMax": null,
+          "matDropFreePctUnderflowLabel": "",
+          "matDropFreePctUnderflowCode": "underflow",
+          "matDropFreePctUnderflowSpecify": false,
+          "matDropFreePctOverflowLabel": "",
+          "matDropFreePctOverflowCode": "overflow",
+          "matDropFreePctOverflowSpecify": false,
+          "matDropHasFree": false,
+          "sliderStep": 1,
+          "maxdiffSetSize": 4,
+          "derivedFormula": "",
+          "conjointAttrs": [
+            {
+              "id": "ca1004",
+              "name": "Price",
+              "levels": [
+                "$9.99",
+                "$19.99"
+              ]
+            },
+            {
+              "id": "ca1005",
+              "name": "Feature",
+              "levels": [
+                "Basic",
+                "Premium"
+              ]
+            }
+          ],
+          "conjointTasks": 5,
+          "condText": {
+            "enabled": false,
+            "sourceQ": "",
+            "rules": [],
+            "defaultText": ""
+          },
+          "qFollowUps": [],
+          "inOptionCurrency": false,
+          "optionExclusions": [],
+          "computeOp": "union",
+          "computeSources": [],
+          "scoreLookup": [],
+          "computeOutputType": "array",
+          "computeIfThenRules": []
+        }
+      ]
+    },
+    {
+      "id": "P1006",
+      "name": "Screener",
+      "questions": [
+        {
+          "id": "Q1007",
+          "varName": "Q1007",
+          "type": "matrix_single",
+          "text": "New question",
+          "helpText": "",
+          "definition": "",
+          "mandatory": true,
+          "randomizeOptions": false,
+          "randomizeRows": false,
+          "randomizeWithinGroups": false,
+          "minSelect": null,
+          "maxSelect": null,
+          "validation": {
+            "min": null,
+            "max": null,
+            "minWords": null,
+            "maxWords": null,
+            "minLength": null,
+            "maxLength": null,
+            "regex": "",
+            "errorMsg": "",
+            "targetSum": 100
+          },
+          "routeRules": [],
+          "logic": {
+            "operator": "AND",
+            "conditions": [],
+            "skipTo": ""
+          },
+          "looping": {
+            "enabled": false,
+            "sourceType": "list",
+            "sourceQ": "",
+            "maxLoops": 10
+          },
+          "carryForward": {
+            "enabled": false,
+            "sourceQ": "",
+            "target": "options",
+            "filterNotCode": ""
+          },
+          "showCurrency": false,
+          "options": [],
+          "optionVariants": [],
+          "scalePoints": [
+            {
+              "code": "1",
+              "label": "Strongly Disagree"
+            },
+            {
+              "code": "2",
+              "label": "Disagree"
+            },
+            {
+              "code": "3",
+              "label": "Neutral"
+            },
+            {
+              "code": "4",
+              "label": "Agree"
+            },
+            {
+              "code": "5",
+              "label": "Strongly Agree"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r1018",
+              "code": "r1",
+              "label": "Statement 1",
+              "isHeader": false,
+              "otherSpecify": false,
+              "mandatory": false
+            },
+            {
+              "id": "r1019",
+              "code": "r2",
+              "label": "Statement 2",
+              "isHeader": false,
+              "otherSpecify": false,
+              "mandatory": false
+            },
+            {
+              "id": "r1020",
+              "code": "r3",
+              "label": "Statement 3",
+              "isHeader": false,
+              "otherSpecify": false,
+              "mandatory": false
+            }
+          ],
+          "classification": {
+            "sourceQ": "",
+            "rules": [],
+            "defaultCode": "OTHER",
+            "defaultLabel": "Unclassified"
+          },
+          "introTitle": "Welcome",
+          "introBody": "",
+          "introPrivacyText": "",
+          "introPrivacyUrl": "",
+          "consentYesLabel": "Yes – I agree to participate",
+          "consentNoLabel": "No",
+          "consentNoRoute": {
+            "action": "screenout"
+          },
+          "sectionNumber": "",
+          "sectionName": "",
+          "sectionDesc": "",
+          "numDropMin": 1,
+          "numDropMax": 50,
+          "numDropOverflow": "51+",
+          "numDropDK": true,
+          "numDropExtraOptions": [],
+          "numericDK": false,
+          "numericDKCode": "dk",
+          "numericDKLabel": "Don't know",
+          "matNumericDK": false,
+          "pctMin": 0,
+          "pctMax": 100,
+          "pctStep": 1,
+          "pctDK": true,
+          "pctExtraOptions": [],
+          "pctShowMin": null,
+          "pctShowMax": null,
+          "pctUnderflowLabel": "",
+          "pctUnderflowCode": "underflow",
+          "pctUnderflowSpecify": false,
+          "pctOverflowLabel": "",
+          "pctOverflowCode": "overflow",
+          "pctOverflowSpecify": false,
+          "displayCols": 1,
+          "yearMin": 1924,
+          "yearMax": 2026,
+          "yearDK": true,
+          "multiColSubQs": [
+            {
+              "id": "sc1015",
+              "label": "Column 1",
+              "multiCode": false
+            }
+          ],
+          "matDropOptions": [
+            {
+              "code": "1",
+              "label": "Increase"
+            },
+            {
+              "code": "2",
+              "label": "No change"
+            },
+            {
+              "code": "3",
+              "label": "Decrease"
+            }
+          ],
+          "matDropFreeOnCodes": [],
+          "matDropFreeType": "number",
+          "matDropFreePctMin": 0,
+          "matDropFreePctMax": 100,
+          "matDropFreePctStep": 1,
+          "matDropFreePctDK": false,
+          "matDropFreePctExtraOptions": [],
+          "matDropFreePctShowMin": null,
+          "matDropFreePctShowMax": null,
+          "matDropFreePctUnderflowLabel": "",
+          "matDropFreePctUnderflowCode": "underflow",
+          "matDropFreePctUnderflowSpecify": false,
+          "matDropFreePctOverflowLabel": "",
+          "matDropFreePctOverflowCode": "overflow",
+          "matDropFreePctOverflowSpecify": false,
+          "matDropHasFree": false,
+          "sliderStep": 1,
+          "maxdiffSetSize": 4,
+          "derivedFormula": "",
+          "conjointAttrs": [
+            {
+              "id": "ca1016",
+              "name": "Price",
+              "levels": [
+                "$9.99",
+                "$19.99"
+              ]
+            },
+            {
+              "id": "ca1017",
+              "name": "Feature",
+              "levels": [
+                "Basic",
+                "Premium"
+              ]
+            }
+          ],
+          "conjointTasks": 5,
+          "condText": {
+            "enabled": false,
+            "sourceQ": "",
+            "rules": [],
+            "defaultText": ""
+          },
+          "qFollowUps": [],
+          "inOptionCurrency": false,
+          "optionExclusions": [],
+          "computeOp": "union",
+          "computeSources": [],
+          "scoreLookup": [],
+          "computeOutputType": "array",
+          "computeIfThenRules": []
+        }
+      ]
+    }
+  ],
+  "quotas": [],
+  "terminations": [],
+  "settings": {
+    "loi": 15,
+    "speederPct": 30,
+    "allowBack": true,
+    "progress": true,
+    "straightline": true,
+    "duplicate": true,
+    "languages": [
+      {
+        "code": "EN",
+        "name": "English (EN)"
+      }
+    ],
+    "urlVars": [
+      {
+        "key": "RID",
+        "desc": "Respondent ID from panel"
+      },
+      {
+        "key": "COUNTRY",
+        "desc": "Respondent country"
+      }
+    ],
+    "redirects": {
+      "complete": "",
+      "screenout": "",
+      "overquota": "",
+      "quality": ""
+    },
+    "currency": {
+      "baseCurrency": "USD",
+      "sourceQ": "",
+      "optionCurrencyMap": {},
+      "targetCurrency": "auto",
+      "rates": {
+        "USD": 1,
+        "EUR": 0.92,
+        "GBP": 0.79,
+        "CHF": 0.88,
+        "JPY": 148.5,
+        "CNY": 7.24,
+        "INR": 83.1,
+        "AUD": 1.52,
+        "CAD": 1.36,
+        "NZD": 1.63,
+        "SGD": 1.34,
+        "HKD": 7.82,
+        "SEK": 10.4,
+        "NOK": 10.6,
+        "DKK": 6.85,
+        "PLN": 3.95,
+        "CZK": 22.8,
+        "HUF": 355,
+        "RON": 4.55,
+        "AED": 3.67,
+        "SAR": 3.75,
+        "ILS": 3.7,
+        "TRY": 32.5,
+        "RUB": 90,
+        "ZAR": 18.3,
+        "EGP": 48,
+        "NGN": 1500,
+        "KRW": 1330,
+        "THB": 35.5,
+        "IDR": 15700,
+        "MYR": 4.65,
+        "PHP": 56.5,
+        "VND": 24500,
+        "BRL": 5.1,
+        "MXN": 17,
+        "ARS": 900,
+        "CLP": 950,
+        "COP": 4000
+      },
+      "countryCurrencyMap": {
+        "US": "USD",
+        "CA": "CAD",
+        "GB": "GBP",
+        "IE": "EUR",
+        "DE": "EUR",
+        "FR": "EUR",
+        "IT": "EUR",
+        "ES": "EUR",
+        "NL": "EUR",
+        "BE": "EUR",
+        "AT": "EUR",
+        "PT": "EUR",
+        "FI": "EUR",
+        "GR": "EUR",
+        "CH": "CHF",
+        "SE": "SEK",
+        "NO": "NOK",
+        "DK": "DKK",
+        "PL": "PLN",
+        "CZ": "CZK",
+        "HU": "HUF",
+        "RO": "RON",
+        "AU": "AUD",
+        "NZ": "NZD",
+        "JP": "JPY",
+        "CN": "CNY",
+        "IN": "INR",
+        "SG": "SGD",
+        "HK": "HKD",
+        "AE": "AED",
+        "SA": "SAR",
+        "IL": "ILS",
+        "TR": "TRY",
+        "RU": "RUB",
+        "ZA": "ZAR",
+        "EG": "EGP",
+        "NG": "NGN",
+        "KR": "KRW",
+        "TH": "THB",
+        "ID": "IDR",
+        "MY": "MYR",
+        "PH": "PHP",
+        "VN": "VND",
+        "BR": "BRL",
+        "MX": "MXN",
+        "AR": "ARS",
+        "CL": "CLP",
+        "CO": "COP"
+      },
+      "previewCountry": "DE"
+    }
+  }
+};
+// Read RID from URL query string (set by Link Manager)
+const _params=new URLSearchParams(window.location.search);
+const SID=_params.get('rid')||('ftf_'+Math.random().toString(36).slice(2,9));
+const _source=_params.get('source')||'';
+let A={},qi=0,flat=[];
+function bFlat(){flat=[];(SV.pages||[]).forEach(pg=>(pg.questions||[]).forEach(q=>flat.push({...q,_pg:pg.name||''})));}
+function pip(t){return(t||'').replace(/{{([w.]+)}}/g,(m,v)=>{if(v.endsWith('_FU')){const sv=v.slice(0,-3),sq=flat.find(q=>q.varName===sv);if(sq){const c=A[sq.id];if(c)return A[sq.id+'_fu_'+c]||m;}return m;}const q=flat.find(q=>q.varName===v);if(!q)return m;const val=A[q.id];if(val===undefined)return '['+v+']';if(Array.isArray(val))return val.join(', ');return(q.options||[]).find(o=>o.code===val)?.label||val;});}
+function sv(){try{localStorage.setItem(SID,JSON.stringify({sid:SID,ts:Date.now(),answers:A}));}catch(e){}}
+function sho(q){const lg=q.logic;if(!lg||!lg.conditions||!lg.conditions.length)return true;const r=lg.conditions.map(c=>{const val=A[c.questionId],cv=c.value||'';if(c.op==='eq')return String(val)===String(cv)||(Array.isArray(val)&&val.includes(cv));if(c.op==='neq')return String(val)!==String(cv);if(c.op==='in')return cv.split(',').some(x=>Array.isArray(val)?val.includes(x.trim()):String(val)===x.trim());if(c.op==='nin')return!cv.split(',').some(x=>Array.isArray(val)?val.includes(x.trim()):String(val)===x.trim());if(c.op==='gt')return parseFloat(val)>parseFloat(cv);if(c.op==='lt')return parseFloat(val)<parseFloat(cv);return true;});return lg.operator==='OR'?r.some(Boolean):r.every(Boolean);}
+function nxQ(){while(qi<flat.length){qi++;if(qi>=flat.length)return false;if(sho(flat[qi]))return true;}return false;}
+function pvQ(){while(qi>0){qi--;if(sho(flat[qi]))return true;}return false;}
+function upd(){const total=flat.filter(q=>!['section_header','text_block'].includes(q.type)).length;const pct=total?Math.round(Math.max(0,qi)/total*100):0;document.getElementById('pr').style.width=pct+'%';document.getElementById('pc').textContent=pct+'%';document.getElementById('sl').textContent=pip(SV.title||'Survey');}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function rnd(){const q=flat[qi];if(!q){cmp();return;}upd();const body=document.getElementById('qb');
+if(q.type==='section_header'){body.innerHTML='<div class="sec"><div style="font-size:10.5px;opacity:.55;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">'+esc(SV.title||'')+'</div><h2 style="font-size:19px;font-weight:800;margin-bottom:4px;">'+pip(q.sectionName||'')+'</h2>'+(q.sectionDesc?'<p style="font-size:13px;opacity:.75;">'+pip(q.sectionDesc)+'</p>':'')+'</div><div class="nav"><span></span><button class="nx" onclick="doNext()">Continue →</button></div>';return;}
+if(q.type==='text_block'){body.innerHTML='<div style="font-size:14px;line-height:1.7;color:#3A4A5B;">'+pip(q.text||'')+'</div><div class="nav"><span></span><button class="nx" onclick="doNext()">Continue →</button></div>';return;}
+if(q.type==='survey_intro'){body.innerHTML='<div style="text-align:center;padding:8px 0 18px;"><h2 style="font-size:22px;font-weight:800;color:#0E2A4D;margin-bottom:10px;">'+pip(q.title||SV.title||'')+'</h2><p style="font-size:14px;color:#5A6A7E;line-height:1.7;margin-bottom:20px;">'+pip(q.text||q.intro||'')+'</p></div><div class="nav"><span></span><button class="nx" onclick="doNext()">Start →</button></div>';return;}
+const opts=q.options||[],val=A[q.id];let h='';
+if(q.text)h+='<div class="qt">'+pip(q.text)+(q.mandatory?' <span style="color:#B91C1C">*</span>':'')+'</div>';
+if(q.helpText)h+='<div class="qh">'+pip(q.helpText)+'</div>';
+if(['single','dropdown'].includes(q.type)){if(q.type==='dropdown'){h+='<select class="fi" onchange="sA(''+q.id+'',this.value)"><option value="">— select —</option>'+opts.map(o=>'<option value="'+esc(o.code)+'" '+(val===o.code?'selected':'')+'>'+pip(o.label)+'</option>').join('')+'</select>';}else{h+=opts.map(o=>'<label class="opt '+(val===o.code?'sel':'')+'"><input type="radio" name="r'+q.id+'" value="'+esc(o.code)+'" '+(val===o.code?'checked':'')+' onchange="sA(''+q.id+'',this.value)"> '+(o.tooltip?'<span title="'+esc(o.tooltip)+'" style="border-bottom:1px dashed #CBD5E1;cursor:help;">'+pip(o.label)+'</span>':pip(o.label))+'</label>').join('');}opts.forEach(o=>{if(o.followUp?.enabled&&val===o.code){const fk=q.id+'_fu_'+o.code;h+='<div class="fu"><div class="fl">'+pip(o.followUp.label||'Please specify')+'</div><input class="fi" value="'+esc(A[fk]||'')+'" oninput="A[''+fk+'']=this.value;sv()"></div>';}});}
+else if(['multi','multi_dropdown'].includes(q.type)){const arr=Array.isArray(val)?val:[];h+=opts.map(o=>'<label class="opt '+(arr.includes(o.code)?'sel':'')+'"><input type="checkbox" '+(arr.includes(o.code)?'checked':'')+' onchange="tgA(''+q.id+'',''+o.code+'',this.checked)"> '+(o.tooltip?'<span title="'+esc(o.tooltip)+'" style="border-bottom:1px dashed #CBD5E1;cursor:help;">'+pip(o.label)+'</span>':pip(o.label))+'</label>').join('');opts.filter(o=>o.followUp?.enabled&&arr.includes(o.code)).forEach(o=>{const fk=q.id+'_fu_'+o.code;h+='<div class="fu"><div class="fl">'+pip(o.followUp.label||'Please specify')+'</div><input class="fi" value="'+esc(A[fk]||'')+'" oninput="A[''+fk+'']=this.value;sv()"></div>';});}
+else if(q.type==='numeric'){h+='<input type="number" class="fi" style="max-width:240px;" value="'+esc(val||'')+'" min="'+(q.validation?.min??'')+'" max="'+(q.validation?.max??'')+'" oninput="sA(''+q.id+'',this.value)">';}
+else if(q.type==='text_short'){h+='<input type="text" class="fi" value="'+esc(val||'')+'" oninput="sA(''+q.id+'',this.value)">';}
+else if(q.type==='text_long'){h+='<textarea class="fi" rows="4" oninput="sA(''+q.id+'',this.value)">'+esc(val||'')+'</textarea>';}
+else if(q.type==='nps'){h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">';for(let i=0;i<=10;i++){const s=val===String(i);h+='<button onclick="sA(''+q.id+'',''+i+'')" style="width:44px;height:44px;border-radius:8px;border:1.5px solid '+(s?'#0E2A4D':'#E2E8F0')+';background:'+(s?'#0E2A4D':'#FAFBFD')+';color:'+(s?'#fff':'#3A4A5B')+';font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;">'+i+'</button>';}h+='</div><div style="display:flex;justify-content:space-between;font-size:11.5px;color:#8A9BB0;"><span>0 Not at all likely</span><span>10 Extremely likely</span></div>';}
+else if(q.type==='date'){h+='<input type="date" class="fi" style="max-width:220px;" value="'+esc(val||'')+'" onchange="sA(''+q.id+'',this.value)">';}
+else if(q.type==='slider'){const mn=q.validation?.min??0,mx=q.validation?.max??100,st=q.sliderStep||1,cv=val??Math.round((mn+mx)/2);h+='<input type="range" min="'+mn+'" max="'+mx+'" step="'+st+'" value="'+cv+'" style="width:100%;accent-color:#0E2A4D;margin-bottom:6px;" oninput="sA(''+q.id+'',this.value);document.getElementById('sv'+q.id+'').textContent=this.value"><div style="text-align:center;font-size:24px;font-weight:800;color:#0E2A4D;" id="sv'+q.id+'">'+cv+'</div><div style="display:flex;justify-content:space-between;font-size:12px;color:#8A9BB0;"><span>'+(q.sliderStartLabel||mn)+'</span><span>'+(q.sliderEndLabel||mx)+'</span></div>';}
+else if(['matrix_single','likert'].includes(q.type)){const rows=(q.rows||[]).filter(r=>!r.isHeader);h+='<div style="overflow-x:auto;"><table class="tbl"><tr><th style="min-width:150px;"></th>'+(q.scalePoints||[]).map(sp=>'<th>'+(sp.showLabel===false?'':(sp.tooltip?'<span title="'+esc(sp.tooltip)+'" style="cursor:help;border-bottom:1px dashed #CBD5E1;">'+esc(sp.label)+'</span>':esc(sp.label)))+'</th>').join('')+'</tr>'+rows.map(r=>{const rv=A[q.id+'_r_'+r.code];return'<tr><td>'+pip(r.label)+'</td>'+(q.scalePoints||[]).map(sp=>'<td><input type="radio" name="m'+q.id+'_'+r.code+'" value="'+esc(sp.code)+'" '+(rv===sp.code?'checked':'')+' onchange="A[''+q.id+'_r_'+r.code+'']=this.value;sv()"></td>').join('')+'</tr>';}).join('')+'</table></div>';}
+else{h+='<div style="color:#8A9BB0;font-size:13px;padding:12px;background:#F8FAFC;border-radius:8px;">Question type: '+esc(q.type)+'</div>';}
+h+='<div id="eb"></div><div class="nav"><button class="nb" '+(qi===0?'disabled':'')+' onclick="doBack()">← Back</button><button class="nx" onclick="doNext()">Next →</button></div>';
+body.innerHTML=h;}
+function sA(qid,v){A[qid]=v;sv();rnd();}
+function tgA(qid,code,ck){let a=Array.isArray(A[qid])?[...A[qid]]:[];if(ck&&!a.includes(code))a.push(code);if(!ck)a=a.filter(c=>c!==code);A[qid]=a;sv();rnd();}
+function vld(){const q=flat[qi];const val=A[q.id];const eb=document.getElementById('eb');if(!eb)return true;if(q.mandatory){const em=val===undefined||val===''||(Array.isArray(val)&&!val.length);if(em){eb.innerHTML='<div class="err">This question requires an answer before you can continue.</div>';return false;}}const sa=Array.isArray(val)?val:(val?[val]:[]);for(const o of(q.options||[])){if(!o.followUp?.enabled||!sa.includes(o.code))continue;const fk=q.id+'_fu_'+o.code;if(!A[fk]||A[fk]===''){eb.innerHTML='<div class="err">Please complete the follow-up for <strong>'+esc(o.label)+'</strong>.</div>';return false;}}return true;}
+function doNext(){if(!vld())return;const q=flat[qi];const val=A[q.id];const sa=Array.isArray(val)?val:(val?[val]:[]);for(const o of(q.options||[])){if(!sa.includes(o.code))continue;const rt=o.route?.action;if(rt==='screenout'){end('screenout');return;}if(rt==='complete'){cmp();return;}if(rt==='skipto'){const ti=flat.findIndex(x=>x.id===o.route.skipTo);if(ti>qi){qi=ti;rnd();return;}}}if(!nxQ()){cmp();return;}rnd();}
+function doBack(){if(pvQ())rnd();}
+function cmp(){
+  sv();upd();
+  // Send to webhook
+  const wh=SETTINGS?.webhookUrl||'';
+  const rData={sid:SID,surveyId:SV.id||'survey',surveyTitle:SV.title||'Survey',timestamp:new Date().toISOString(),status:'complete',source:_source||'web',rid:SID,answers:A};
+  if(wh){fetch(wh,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(rData)}).catch(()=>{});}
+  document.getElementById('qb').innerHTML='<div class="end"><div class="ei">✅</div><h2 class="et">Thank You!</h2><p class="em">Your responses have been recorded successfully.<br>Thank you for participating in this survey.</p><button class="bdl" onclick="dlCSV()">📥 Download My Responses</button></div>';
+  document.getElementById('pr').style.width='100%';document.getElementById('pc').textContent='100%';
+}
+function end(type){
+  sv();
+  const wh=SETTINGS?.webhookUrl||'';
+  if(wh){const rData={sid:SID,surveyId:SV.id||'survey',timestamp:new Date().toISOString(),status:type,source:'web',answers:A};fetch(wh,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(rData)}).catch(()=>{});}
+  const m={screenout:{i:'📋',t:'Thank you for your interest',m:'Based on your responses, you do not qualify for this survey at this time. Thank you for your time.'},qualityfail:{i:'⚠️',t:'Thank you',m:'Your submission could not be completed. Please contact us if you have questions.'}};
+  const msg=m[type]||m.screenout;
+  document.getElementById('qb').innerHTML='<div class="end"><div class="ei">'+msg.i+'</div><h2 class="et">'+msg.t+'</h2><p class="em">'+msg.m+'</p></div>';
+  document.getElementById('pr').style.width='100%';
+}
+function dlCSV(){const rows=[['Variable','Question','Response']];flat.forEach(q=>{if(['section_header','text_block','survey_intro'].includes(q.type))return;const val=A[q.id];if(val===undefined)return;rows.push([q.varName||q.id,(q.text||'').replace(/,/g,' ').slice(0,80),String(Array.isArray(val)?val.join(';'):val).replace(/,/g,' ')]);(q.options||[]).filter(o=>o.followUp?.enabled).forEach(o=>{const fk=q.id+'_fu_'+o.code;if(A[fk]!==undefined)rows.push([q.varName+'_'+o.code+'_FU',q.varName+' FU ('+o.label+')',String(A[fk]).replace(/,/g,' ')]);});});const csv=rows.map(r=>r.map(c=>'"'+String(c||'').replace(/"/g,'""')+'"').join(',')).join(String.fromCharCode(10));const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='responses_'+SID+'.csv';a.click();}
+bFlat();qi=-1;nxQ();if(qi<0)qi=0;rnd();
+</script>
+</body>
+</html>
